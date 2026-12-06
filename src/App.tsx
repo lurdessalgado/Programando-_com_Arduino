@@ -177,7 +177,7 @@ export default function App() {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-900">
+    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-900 overflow-x-clip">
       {/* High-Contrast 3-Zone Top Bar (proportionally balanced across all viewports) */}
       <header className="bg-slate-900 text-white border-b border-slate-800 xl:sticky xl:top-0 z-30 shadow-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap xl:flex-nowrap items-center justify-between gap-x-6 gap-y-2.5">
@@ -192,7 +192,7 @@ export default function App() {
 
           {/* Zone 2: 5 single-line high-contrast tactile relief nav buttons */}
           <nav
-            className="order-3 xl:order-2 w-full xl:w-auto pt-2.5 xl:pt-0 border-t border-slate-800 xl:border-t-0 flex items-center xl:justify-center gap-2 text-xs font-semibold overflow-x-auto py-1"
+            className="order-3 xl:order-2 w-full xl:w-auto min-w-0 pt-2.5 xl:pt-0 border-t border-slate-800 xl:border-t-0 flex flex-wrap xl:flex-nowrap items-center xl:justify-center gap-2 text-xs font-semibold py-1"
             aria-label="Navegação principal"
           >
             {navItems.map((item) => {
@@ -202,7 +202,7 @@ export default function App() {
                   key={item.id}
                   type="button"
                   onClick={() => setActiveSection(item.id)}
-                  className={`px-3.5 py-2 rounded-lg border border-b-[3px] transition-[transform,background-color,border-color,box-shadow] duration-150 whitespace-nowrap shrink-0 cursor-pointer active:translate-y-0.5 ${
+                  className={`px-3 sm:px-3.5 py-2 rounded-lg border border-b-[3px] transition-[transform,background-color,border-color,box-shadow] duration-150 whitespace-nowrap shrink-0 cursor-pointer active:translate-y-0.5 ${
                     isActive
                       ? 'bg-white text-slate-950 border-slate-200 border-b-sky-500 font-bold shadow-[inset_0_1px_0_rgba(255,255,255,1),0_4px_10px_rgba(0,0,0,0.45)]'
                       : 'bg-gradient-to-b from-slate-700 to-slate-800 text-white border-slate-600 border-b-slate-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_3px_6px_rgba(0,0,0,0.4)] hover:from-slate-600 hover:to-slate-700 hover:border-slate-500 hover:-translate-y-0.5'
@@ -219,7 +219,7 @@ export default function App() {
             <button
               type="button"
               onClick={handleDownloadPrimaryIno}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-gradient-to-b from-sky-400 to-sky-600 hover:from-sky-400 hover:to-sky-500 border border-sky-400 border-b-[3px] border-b-sky-800 rounded-lg transition-[transform,background-color,box-shadow] duration-150 whitespace-nowrap shrink-0 cursor-pointer shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_3px_6px_rgba(0,0,0,0.4)] active:translate-y-0.5"
+              className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 text-xs font-semibold text-white bg-gradient-to-b from-sky-400 to-sky-600 hover:from-sky-400 hover:to-sky-500 border border-sky-400 border-b-[3px] border-b-sky-800 rounded-lg transition-[transform,background-color,box-shadow] duration-150 whitespace-nowrap shrink-0 cursor-pointer shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_3px_6px_rgba(0,0,0,0.4)] active:translate-y-0.5"
             >
               <Download className="w-3.5 h-3.5" />
               Exportar .ino
@@ -229,7 +229,7 @@ export default function App() {
       </header>
 
       {/* Main Content Container */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6 space-y-5 sm:space-y-6">
+      <main className="flex-1 max-w-7xl w-full min-w-0 mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6 space-y-5 sm:space-y-6">
         {/* Workspace Heading & Transparent AI / Privacy Notice */}
         <section className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 lg:gap-6 pb-5 border-b border-slate-200 no-print">
           <div className="space-y-1.5 lg:flex-1 min-w-0">

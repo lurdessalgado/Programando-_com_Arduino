@@ -131,7 +131,7 @@ export const CircuitStage: React.FC<CircuitStageProps> = ({
       {/* Main Two-Zone Sandbox */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left/Top Zone: Interactive Hardware & Schematic Stage (7 cols) */}
-        <div className="lg:col-span-7 bg-white border border-slate-200 rounded-xl overflow-hidden">
+        <div className="lg:col-span-7 min-w-0 bg-white border border-slate-200 rounded-xl overflow-hidden">
           {/* Stage Toolbar */}
           <div className="min-h-[60px] flex flex-wrap items-center justify-between gap-3 px-4 py-3 border-b border-slate-200 bg-slate-50/70">
             <div className="flex items-center gap-1 p-1 bg-slate-200/70 rounded-lg">
@@ -900,7 +900,7 @@ export const CircuitStage: React.FC<CircuitStageProps> = ({
         </div>
 
         {/* Right/Bottom Zone: C++ Code & Live Variable Watch (5 cols) */}
-        <div className="lg:col-span-5 space-y-6">
+        <div className="lg:col-span-5 min-w-0 space-y-6">
           <div className="bg-slate-900 text-slate-100 rounded-xl border border-slate-800 overflow-hidden">
             <div className="min-h-[60px] flex items-center justify-between gap-3 px-4 py-3 border-b border-slate-800 bg-slate-950/60">
               <div>
@@ -952,7 +952,7 @@ export const CircuitStage: React.FC<CircuitStageProps> = ({
                     <span className="w-5 text-right select-none text-slate-500 tabular-nums shrink-0">
                       {lineNum}
                     </span>
-                    <pre className="whitespace-pre">{line}</pre>
+                    <pre className="whitespace-pre-wrap break-words sm:whitespace-pre min-w-0">{line}</pre>
                   </div>
                 );
               })}
