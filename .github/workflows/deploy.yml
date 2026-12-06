@@ -36,8 +36,8 @@ jobs:
             npm install
           fi
 
-      - name: Build with Vite (base=./)
-        run: npm run build -- --base=./
+      - name: Build with Vite
+        run: npm run build
 
       - name: Add .nojekyll for GitHub Pages
         run: touch dist/.nojekyll
